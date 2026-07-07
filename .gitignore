@@ -39,3 +39,6 @@ Thumbs.db
 # Project reports and documents
 *.pdf
 *.docx
+
+# Large dataset
+dataset/fer2013.csv
