@@ -1,0 +1,16 @@
+Test Loss: 1.0351
+Test Accuracy: 0.6254
+
+              precision    recall  f1-score   support
+
+     Sinirli       0.51      0.57      0.54       958
+    İğrenmiş       0.58      0.63      0.61       111
+     Korkmuş       0.53      0.39      0.45      1024
+       Mutlu       0.85      0.80      0.83      1774
+       Üzgün       0.48      0.52      0.50      1247
+      Şaşkın       0.74      0.81      0.77       831
+        Nötr       0.56      0.58      0.57      1233
+
+    accuracy                           0.63      7178
+   macro avg       0.61      0.62      0.61      7178
+weighted avg       0.63      0.63      0.62      7178

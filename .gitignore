@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# TensorFlow / model files
+*.h5
+*.keras
+*.tflite
+checkpoints/
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+
+# Cache and temporary files
+*.log
+*.tmp
+
+# Project reports and documents
+*.pdf
+*.docx
