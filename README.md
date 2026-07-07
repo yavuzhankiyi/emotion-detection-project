@@ -1,186 +1,217 @@
-# Görüntülerden Duygu Tahmini
+# Emotion Detection Project
 
-Bu projede, insan yüz görüntülerinden duygu tahmini yapan bir bilgisayar görmesi uygulaması geliştirilmiştir. Sistem, görüntü üzerinde yüz algılama işlemi yapar ve algılanan yüzü CNN tabanlı derin öğrenme modeli ile sınıflandırarak kişinin duygu durumunu tahmin eder.
+A computer vision application that detects faces and predicts facial emotions using a **Convolutional Neural Network (CNN)**. The project supports image-based prediction, real-time camera inference, a Streamlit interface, and model performance visualization.
 
+## Overview
 
-## Proje Seviyesi
+The application detects a face in an input image, preprocesses the detected region, and classifies the facial expression into one of seven emotion categories.
 
-Bu proje 3. seviye olarak hazırlanmıştır:
+Supported emotions:
 
-- Fotoğraf yükleyerek duygu tahmini
-- Kamera ile canlı duygu tahmini
-- Streamlit arayüzü
-- Eğitim doğruluk grafiği
-- Eğitim kayıp grafiği
-- Confusion matrix
-- Classification report
+- Angry
+- Disgust
+- Fear
+- Happy
+- Sad
+- Surprise
+- Neutral
 
-## Tahmin Edilen Duygular
+## Features
 
-Model 7 farklı duygu sınıfını tahmin eder:
+- Facial emotion prediction from uploaded images
+- Real-time emotion detection using a webcam
+- Streamlit-based interactive interface
+- OpenCV face detection
+- CNN-based emotion classification
+- Training accuracy and loss visualization
+- Confusion matrix generation
+- Classification report generation
+- Modular training and prediction scripts
 
-1. Sinirli
-2. İğrenmiş
-3. Korkmuş
-4. Mutlu
-5. Üzgün
-6. Şaşkın
-7. Nötr
+## Technologies
 
-## Kullanılan Teknolojiler
+| Area | Technology |
+|---|---|
+| Language | Python |
+| Deep Learning | TensorFlow, Keras |
+| Computer Vision | OpenCV |
+| Interface | Streamlit, Streamlit WebRTC |
+| Data Processing | NumPy, Pandas |
+| Evaluation | Scikit-learn |
+| Visualization | Matplotlib |
 
-- Python
-- OpenCV
-- TensorFlow / Keras
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Streamlit
-- Streamlit WebRTC
+## How It Works
 
-## Proje Klasör Yapısı
+```text
+1. An image or camera frame is received.
+2. OpenCV detects the face.
+3. The face region is cropped.
+4. The image is resized to 48×48 pixels.
+5. Pixel values are normalized.
+6. The processed image is passed to the CNN model.
+7. The model predicts an emotion class.
+8. The prediction is displayed to the user.
+```
 
+## Project Structure
+
+```text
 EmotionDetectionProject/
-│
 ├── dataset/
 │   └── fer2013.csv
-│
 ├── model/
 │   └── emotion_model.h5
-│
 ├── results/
 │   ├── accuracy_graph.png
 │   ├── loss_graph.png
 │   ├── confusion_matrix.png
 │   └── classification_report.txt
-│
 ├── src/
 │   ├── app.py
 │   ├── train_model.py
 │   ├── predict_utils.py
 │   ├── predict_image.py
 │   └── camera_test.py
-│
 ├── requirements.txt
 └── README.md
-
-## Kurulum
-
-Önce proje klasörüne girin:
-
-```bash
-cd C:\EmotionDetectionProject
 ```
 
-Sanal ortam oluşturun:
+> The dataset and trained model are not included in the repository because of file-size limitations.
 
-```bash
-py -m venv .venv
-```
+## Dataset
 
-Windows için sanal ortamı aktif edin:
+The project is designed to use the **FER2013** facial expression dataset.
 
-```bash
-.venv\Scripts\activate
-```
-
-Gerekli kütüphaneleri yükleyin:
-
-```bash
-py -m pip install --upgrade pip
-py -m pip install -r requirements.txt
-```
-
-## Veri Seti
-
-Bu proje FER2013 veri seti ile çalışacak şekilde hazırlanmıştır.
-
-İndirilen veri setindeki `fer2013.csv` dosyası şu klasöre konulmalıdır:
+Place the dataset file at:
 
 ```text
 dataset/fer2013.csv
 ```
 
-CSV dosyasının şu kolonları içermesi beklenir:
+The CSV file must contain the following columns:
 
 ```text
 emotion,pixels,Usage
 ```
 
-## Model Eğitimi
+## Getting Started
 
-Modeli eğitmek için:
+### Prerequisites
+
+- Python 3.10 or later
+- A webcam for real-time prediction
+- FER2013 dataset
+- A modern web browser with camera permissions
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yavuzhankiyi/emotion-detection-project.git
+cd emotion-detection-project
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Training the Model
+
+Make sure `dataset/fer2013.csv` exists, then run:
 
 ```bash
 python src/train_model.py
 ```
 
-Eğitim sonunda model şu konuma kaydedilir:
+After training, the model is saved to:
 
 ```text
 model/emotion_model.h5
 ```
 
-Ayrıca performans çıktıları `results/` klasörüne kaydedilir.
+Training outputs are stored in the `results/` directory.
 
-## Fotoğraf Üzerinden Test
+## Running the Application
 
-Tek bir fotoğraf üzerinde tahmin yapmak için:
-
-```bash
-python src/predict_image.py --image test.jpg
-```
-
-## Kamera Üzerinden Test
-
-OpenCV ile kamera testi için:
-
-```bash
-python src/camera_test.py
-```
-
-Çıkmak için `q` tuşuna basılır.
-
-## Streamlit Arayüzünü Çalıştırma
-
-Ana uygulamayı açmak için:
+### Streamlit Interface
 
 ```bash
 streamlit run src/app.py
 ```
 
-Açılan arayüzde şu bölümler bulunur:
+The interface includes:
 
-- Fotoğraf ile Tahmin
-- Kamera ile Canlı Tahmin
-- Model Performansı
-- Proje Bilgisi
+- Image prediction
+- Live camera prediction
+- Model performance results
+- Project information
 
-## Projenin Çalışma Mantığı
+### Single Image Prediction
 
-```text
-1. Görüntü alınır.
-2. OpenCV ile yüz algılama yapılır.
-3. Yüz bölgesi kırpılır.
-4. Yüz görüntüsü 48x48 boyutuna getirilir.
-5. Görüntü normalize edilir.
-6. CNN modeline verilir.
-7. Duygu sınıfı tahmin edilir.
-8. Sonuç kullanıcıya gösterilir.
+```bash
+python src/predict_image.py --image test.jpg
 ```
 
-## Notlar
+### Webcam Prediction
 
-- Model dosyası oluşmadan Streamlit uygulaması çalışmaz.
-- Kamera özelliği için tarayıcıdan kamera izni verilmelidir.
-- Daha iyi sonuç için yüzün net, aydınlık ve önden göründüğü fotoğraflar kullanılmalıdır.
--Model dosyası bulunmuyorsa önce train_model.py çalıştırılmalıdır.
--Kamera özelliği için tarayıcıdan kamera izni verilmelidir.
--Daha doğru tahmin için yüzün net, önden çekilmiş ve iyi aydınlatılmış olması önerilir.
--dataset/fer2013.csv dosyası bulunmadan model eğitimi yapılamaz.
--results klasöründeki grafikler ve raporlar model eğitimi tamamlandıktan sonra oluşur.
+```bash
+python src/camera_test.py
+```
 
-Proje Özeti
+Press `q` to close the OpenCV camera window.
 
-Bu proje, görüntülerden duygu tahmini yapabilen uçtan uca bir bilgisayar görmesi uygulamasıdır. Sistem, yüz algılama, görüntü ön işleme, CNN tabanlı sınıflandırma, fotoğraf ile tahmin, kamera ile canlı tahmin ve model performans görselleştirme adımlarını içermektedir.
+## Model Evaluation
+
+The training process generates:
+
+- Accuracy graph
+- Loss graph
+- Confusion matrix
+- Classification report
+
+These files are available in the `results/` directory.
+
+## Notes
+
+- Train the model before running prediction features.
+- The Streamlit application requires `model/emotion_model.h5`.
+- Camera access must be allowed in the browser.
+- Clear, front-facing, well-lit facial images generally produce better results.
+- Prediction quality depends on dataset balance, image quality, and model performance.
+
+## Future Improvements
+
+- Improve model accuracy with transfer learning
+- Add face tracking for video streams
+- Support multiple faces in one frame
+- Add Docker support
+- Add automated tests
+- Deploy the Streamlit application
+- Add model versioning and experiment tracking
+
+## Author
+
+**Yavuzhan Kıyı**
+
+- GitHub: [@yavuzhankiyi](https://github.com/yavuzhankiyi)
+- LinkedIn: [Yavuzhan Kıyı](https://www.linkedin.com/in/yavuzhan-kiyi-a35a34274)
